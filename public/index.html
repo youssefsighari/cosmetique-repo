@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogue grossiste cosmetics</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 22px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            align-items: end;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            align-items: end;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #1f6feb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #1a7f37;
+            color: white;
+        }
+
+        .btn-dark {
+            background: #444;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #c62828;
+            color: white;
+        }
+
+        .btn-light {
+            background: #eef2f7;
+            color: #222;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #1b5e20;
+            display: block;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #b71c1c;
+            display: block;
+        }
+
+        .meta {
+            color: #666;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto auto auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .check-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 6px;
+        }
+
+        .check-inline input {
+            width: auto;
+        }
+
+        .stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: #555;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .stats strong {
+            color: #111;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 1080px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f0f2f5;
+            white-space: nowrap;
+        }
+
+        .product-image {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #fff;
+            display: block;
+        }
+
+        .empty {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .small-btn {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .tag-new {
+            background: #e8f0ff;
+            color: #1f4fbf;
+        }
+
+        .tag-promo {
+            background: #fff0f0;
+            color: #b71c1c;
+        }
+
+        .selection-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .selection-info {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #1a7f37;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+
+            .grid-4,
+            .grid-3,
+            .grid-2,
+            .filters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .actions,
+            .selection-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Catalogue grossiste cosmetics</h1>
+        <div class="subtitle">
+            Ajoute les nouveautés, filtre les produits visibles, puis génère un fichier HTML autonome à envoyer à tes
+            clients.
+        </div>
+
+        <div class="card">
+            <h2>Ajouter un produit</h2>
+
+            <div class="grid-4">
+                <div>
+                    <label for="photo">Photo du produit</label>
+                    <input type="file" id="photo" accept="image/*" />
+                </div>
+                <div>
+                    <label for="brand">Marque</label>
+                    <input type="text" id="brand" placeholder="Ex: L'Oréal" />
+                </div>
+                <div>
+                    <label for="name">Nom du produit</label>
+                    <input type="text" id="name" placeholder="Ex: Sérum vitamine C" />
+                </div>
+                <div>
+                    <label for="category">Catégorie</label>
+                    <input type="text" id="category" placeholder="Ex: Soin visage" />
+                </div>
+            </div>
+
+            <div class="grid-4" style="margin-top: 12px;">
+                <div>
+                    <label for="size">Contenance / format</label>
+                    <input type="text" id="size" placeholder="Ex: 50 ml" />
+                </div>
+                <div>
+                    <label for="price">Prix</label>
+                    <input type="number" id="price" min="0" step="0.01" placeholder="Ex: 12.90" />
+                </div>
+                <div>
+                    <label for="stock">Stock / disponibilité</label>
+                    <input type="text" id="stock" placeholder="Ex: 48 pcs" />
+                </div>
+                <div>
+                    <label for="notes">Notes</label>
+                    <input type="text" id="notes" placeholder="Ex: Arrivage limité" />
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 12px;">
+                <div class="check-inline">
+                    <input type="checkbox" id="isNew" checked />
+                    <label for="isNew" style="margin: 0;">Nouveauté</label>
+                </div>
+                <div class="check-inline">
+                    <input type="checkbox" id="isPromo" />
+                    <label for="isPromo" style="margin: 0;">Promo</label>
+                </div>
+                <div>
+                    <button class="btn-primary" id="addBtn">Ajouter le produit</button>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-secondary" id="exportBtn">Générer le fichier HTML</button>
+                <button class="btn-dark" id="copyWhatsappBtn">Copier le texte WhatsApp</button>
+                <button class="btn-danger" id="clearBtn">Vider toute la liste</button>
+            </div>
+
+            <div class="message" id="message"></div>
+
+            <div class="meta">
+                Si des produits sont cochés dans la liste, l’export et le texte WhatsApp utiliseront seulement les
+                produits cochés. Sinon, toute la liste visible sera prise.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Filtrer les produits</h2>
+
+            <div class="filters">
+                <div>
+                    <label for="search">Recherche</label>
+                    <input type="text" id="search" placeholder="Marque, nom, catégorie, stock, notes..." />
+                </div>
+                <div>
+                    <label for="categoryFilter">Catégorie</label>
+                    <select id="categoryFilter">
+                        <option value="">Toutes les catégories</option>
+                    </select>
+                </div>
+                <div class="check-inline">
+                    <input type="checkbox" id="onlyNewFilter" />
+                    <label for="onlyNewFilter" style="margin: 0;">Nouveautés</label>
+                </div>
+                <div class="check-inline">
+                    <input type="checkbox" id="onlyPromoFilter" />
+                    <label for="onlyPromoFilter" style="margin: 0;">Promos</label>
+                </div>
+                <div>
+                    <button class="btn-light" id="resetFiltersBtn">Réinitialiser</button>
+                </div>
+            </div>
+
+            <div class="stats" id="statsBar">
+                <div>Total visible : <strong id="visibleCount">0</strong></div>
+                <div>Sélectionnés : <strong id="selectedCount">0</strong></div>
+                <div>Catégories : <strong id="categoryCount">0</strong></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Aperçu du texte WhatsApp</h2>
+            <textarea id="whatsappPreview" readonly
+                placeholder="Le texte prêt à envoyer sera généré ici automatiquement."></textarea>
+            <div class="meta">Tu peux modifier ce texte après copie directement dans WhatsApp si besoin.</div>
+        </div>
+
+        <div class="card">
+            <div class="selection-bar">
+                <h2 style="margin: 0;">Liste des produits</h2>
+                <div class="selection-info" id="selectionInfo">Aucune sélection</div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAllVisible" /></th>
+                            <th>Photo</th>
+                            <th>Marque</th>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Format</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photoInput = document.getElementById('photo');
+        const brandInput = document.getElementById('brand');
+        const nameInput = document.getElementById('name');
+        const categoryInput = document.getElementById('category');
+        const sizeInput = document.getElementById('size');
+        const priceInput = document.getElementById('price');
+        const stockInput = document.getElementById('stock');
+        const notesInput = document.getElementById('notes');
+        const isNewInput = document.getElementById('isNew');
+        const isPromoInput = document.getElementById('isPromo');
+        const addBtn = document.getElementById('addBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const copyWhatsappBtn = document.getElementById('copyWhatsappBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const searchInput = document.getElementById('search');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const onlyNewFilter = document.getElementById('onlyNewFilter');
+        const onlyPromoFilter = document.getElementById('onlyPromoFilter');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const selectAllVisibleCheckbox = document.getElementById('selectAllVisible');
+        const tableBody = document.getElementById('productTableBody');
+        const messageBox = document.getElementById('message');
+        const whatsappPreview = document.getElementById('whatsappPreview');
+        const visibleCount = document.getElementById('visibleCount');
+        const selectedCount = document.getElementById('selectedCount');
+        const categoryCount = document.getElementById('categoryCount');
+        const selectionInfo = document.getElementById('selectionInfo');
+
+        let products = [];
+        let allCategories = [];
+        let selectedIds = new Set();
+        let searchTimer = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            bindEvents();
+            await refreshAllData();
+        });
+
+        function bindEvents() {
+            addBtn.addEventListener('click', addProduct);
+            exportBtn.addEventListener('click', exportHtmlFile);
+            copyWhatsappBtn.addEventListener('click', copyWhatsappMessage);
+            clearBtn.addEventListener('click', clearProducts);
+            searchInput.addEventListener('input', handleFilterChangeWithDelay);
+            categoryFilter.addEventListener('change', loadProducts);
+            onlyNewFilter.addEventListener('change', loadProducts);
+            onlyPromoFilter.addEventListener('change', loadProducts);
+            resetFiltersBtn.addEventListener('click', resetFilters);
+            selectAllVisibleCheckbox.addEventListener('change', toggleSelectAllVisible);
+        }
+
+        async function refreshAllData() {
+            await loadCategories();
+            await loadProducts();
+        }
+
+        function showMessage(text, type) {
+            messageBox.textContent = text;
+            messageBox.className = 'message ' + type;
+
+            setTimeout(() => {
+                messageBox.className = 'message';
+                messageBox.textContent = '';
+            }, 3500);
+        }
+
+        function resetForm() {
+            photoInput.value = '';
+            brandInput.value = '';
+            nameInput.value = '';
+            categoryInput.value = '';
+            sizeInput.value = '';
+            priceInput.value = '';
+            stockInput.value = '';
+            notesInput.value = '';
+            isNewInput.checked = true;
+            isPromoInput.checked = false;
+            brandInput.focus();
+        }
+
+        function resetFilters() {
+            searchInput.value = '';
+            categoryFilter.value = '';
+            onlyNewFilter.checked = false;
+            onlyPromoFilter.checked = false;
+            loadProducts();
+        }
+
+        function handleFilterChangeWithDelay() {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                loadProducts();
+            }, 250);
+        }
+
+        function buildProductsUrl() {
+            const params = new URLSearchParams();
+            const search = searchInput.value.trim();
+            const category = categoryFilter.value.trim();
+
+            if (search) params.set('search', search);
+            if (category) params.set('category', category);
+            if (onlyNewFilter.checked) params.set('onlyNew', '1');
+            if (onlyPromoFilter.checked) params.set('onlyPromo', '1');
+
+            const query = params.toString();
+            return query ? `/api/products?${query}` : '/api/products';
+        }
+
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories');
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur de chargement des catégories.');
+                }
+
+                allCategories = Array.isArray(data) ? data : [];
+                renderCategoryFilter();
+            } catch (error) {
+                showMessage(error.message || 'Impossible de charger les catégories.', 'error');
+            }
+        }
+
+        function renderCategoryFilter() {
+            const currentValue = categoryFilter.value;
+            categoryFilter.innerHTML = '<option value="">Toutes les catégories</option>';
+
+            allCategories.forEach((category) => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+
+            if (allCategories.includes(currentValue)) {
+                categoryFilter.value = currentValue;
+            }
+
+            categoryCount.textContent = String(allCategories.length);
+        }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(buildProductsUrl());
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur de chargement.');
+                }
+
+                products = Array.isArray(data) ? data : [];
+                const visibleIds = new Set(products.map((product) => product.id));
+                selectedIds = new Set([...selectedIds].filter((id) => visibleIds.has(id)));
+
+                renderProducts();
+                updateStats();
+                updateWhatsappPreview();
+            } catch (error) {
+                showMessage(error.message || 'Impossible de charger les produits.', 'error');
+            }
+        }
+
+        async function addProduct() {
+            const file = photoInput.files[0];
+            const brand = brandInput.value.trim();
+            const name = nameInput.value.trim();
+            const category = categoryInput.value.trim();
+
+            if (!file || !brand || !name || !category) {
+                showMessage('Merci de remplir la photo, la marque, le nom et la catégorie.', 'error');
+                return;
+            }
+
+            try {
+                addBtn.disabled = true;
+                addBtn.textContent = 'Ajout...';
+
+                const formData = new FormData();
+                formData.append('photo', file);
+                formData.append('brand', brand);
+                formData.append('name', name);
+                formData.append('category', category);
+                formData.append('size', sizeInput.value.trim());
+                formData.append('price', priceInput.value.trim());
+                formData.append('stock', stockInput.value.trim());
+                formData.append('notes', notesInput.value.trim());
+                formData.append('isNew', isNewInput.checked ? '1' : '0');
+                formData.append('isPromo', isPromoInput.checked ? '1' : '0');
+
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur lors de l’ajout.');
+                }
+
+                resetForm();
+                await refreshAllData();
+                showMessage('Produit ajouté avec succès.', 'success');
+            } catch (error) {
+                showMessage(error.message || 'Erreur lors de l’ajout du produit.', 'error');
+            } finally {
+                addBtn.disabled = false;
+                addBtn.textContent = 'Ajouter le produit';
+            }
+        }
+
+        async function removeProduct(id) {
+            const confirmed = confirm('Voulez-vous vraiment supprimer ce produit ?');
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur lors de la suppression.');
+                }
+
+                selectedIds.delete(id);
+                await refreshAllData();
+                showMessage('Produit supprimé.', 'success');
+            } catch (error) {
+                showMessage(error.message || 'Erreur lors de la suppression.', 'error');
+            }
+        }
+
+        async function clearProducts() {
+            if (products.length === 0) {
+                showMessage('La liste visible est déjà vide.', 'error');
+                return;
+            }
+
+            const confirmed = confirm('Voulez-vous vraiment vider toute la base produits ?');
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch('/api/products', { method: 'DELETE' });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur lors du vidage.');
+                }
+
+                selectedIds.clear();
+                await refreshAllData();
+                showMessage('Toute la liste a été vidée.', 'success');
+            } catch (error) {
+                showMessage(error.message || 'Erreur lors du vidage.', 'error');
+            }
+        }
+
+        function renderProducts() {
+            if (products.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="10" class="empty">Aucun produit trouvé.</td></tr>';
+                selectAllVisibleCheckbox.checked = false;
+                selectAllVisibleCheckbox.indeterminate = false;
+                updateSelectionInfo();
+                return;
+            }
+
+            tableBody.innerHTML = products.map((product) => {
+                const checked = selectedIds.has(product.id) ? 'checked' : '';
+                const tags = [];
+
+                if (product.isNew) {
+                    tags.push('<span class="tag tag-new">Nouveau</span>');
+                }
+
+                if (product.isPromo) {
+                    tags.push('<span class="tag tag-promo">Promo</span>');
+                }
+
+                return `
+          <tr>
+            <td>
+              <input type="checkbox" class="row-select" data-id="${product.id}" ${checked} />
+            </td>
+            <td>
+              <img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" class="product-image" />
+            </td>
+            <td>${escapeHtml(product.brand)}</td>
+            <td>
+              <div><strong>${escapeHtml(product.name)}</strong></div>
+              <div class="muted">${escapeHtml(product.notes || '')}</div>
+            </td>
+            <td>${escapeHtml(product.category)}</td>
+            <td>${escapeHtml(product.size || '')}</td>
+            <td class="price">${formatPrice(product.price)}</td>
+            <td>${escapeHtml(product.stock || '')}</td>
+            <td>${tags.join('') || '<span class="muted">-</span>'}</td>
+            <td>
+              <button class="btn-danger small-btn delete-btn" data-id="${product.id}">Supprimer</button>
+            </td>
+          </tr>
+        `;
+            }).join('');
+
+            bindTableEvents();
+            updateSelectionInfo();
+            updateSelectAllState();
+        }
+
+        function bindTableEvents() {
+            document.querySelectorAll('.row-select').forEach((checkbox) => {
+                checkbox.addEventListener('change', (event) => {
+                    const id = Number(event.target.dataset.id);
+
+                    if (event.target.checked) {
+                        selectedIds.add(id);
+                    } else {
+                        selectedIds.delete(id);
+                    }
+
+                    updateSelectionInfo();
+                    updateSelectAllState();
+                    updateWhatsappPreview();
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const id = Number(button.dataset.id);
+                    removeProduct(id);
+                });
+            });
+        }
+
+        function toggleSelectAllVisible() {
+            if (selectAllVisibleCheckbox.checked) {
+                products.forEach((product) => selectedIds.add(product.id));
+            } else {
+                products.forEach((product) => selectedIds.delete(product.id));
+            }
+
+            renderProducts();
+            updateWhatsappPreview();
+        }
+
+        function updateSelectAllState() {
+            if (products.length === 0) {
+                selectAllVisibleCheckbox.checked = false;
+                selectAllVisibleCheckbox.indeterminate = false;
+                return;
+            }
+
+            const selectedVisibleCount = products.filter((product) => selectedIds.has(product.id)).length;
+            selectAllVisibleCheckbox.checked = selectedVisibleCount === products.length;
+            selectAllVisibleCheckbox.indeterminate = selectedVisibleCount > 0 && selectedVisibleCount < products.length;
+        }
+
+        function updateSelectionInfo() {
+            const count = getExportProducts().length;
+            const usingSelection = products.some((product) => selectedIds.has(product.id));
+
+            selectedCount.textContent = String(count);
+
+            if (products.length === 0) {
+                selectionInfo.textContent = 'Aucun produit visible';
+                return;
+            }
+
+            if (usingSelection) {
+                selectionInfo.textContent = `${count} produit(s) sélectionné(s) pour l’export`;
+            } else {
+                selectionInfo.textContent = `Aucune case cochée : l’export utilisera les ${products.length} produit(s) visibles`;
+            }
+        }
+
+        function updateStats() {
+            visibleCount.textContent = String(products.length);
+            updateSelectionInfo();
+        }
+
+        function getExportProducts() {
+            const selectedVisibleProducts = products.filter((product) => selectedIds.has(product.id));
+            return selectedVisibleProducts.length > 0 ? selectedVisibleProducts : products;
+        }
+
+        function generateWhatsappText(items) {
+            if (!items.length) {
+                return '';
+            }
+
+            const lines = [];
+            const dateText = new Date().toLocaleDateString('fr-FR');
+
+            lines.push(`Nouveaux arrivages cosmetics - ${dateText}`);
+            lines.push('');
+
+            items.forEach((product, index) => {
+                const parts = [];
+                parts.push(`${index + 1}. ${product.brand} - ${product.name}`);
+                if (product.category) parts.push(`Catégorie: ${product.category}`);
+                if (product.size) parts.push(`Format: ${product.size}`);
+                if (Number(product.price) > 0) parts.push(`Prix: ${formatPrice(product.price)}`);
+                if (product.stock) parts.push(`Stock: ${product.stock}`);
+                if (product.isNew) parts.push(`Nouveauté`);
+                if (product.isPromo) parts.push(`Promo`);
+                if (product.notes) parts.push(`Note: ${product.notes}`);
+                lines.push(parts.join(' | '));
+            });
+
+            lines.push('');
+            lines.push('Pour commande ou information complémentaire, merci de nous contacter.');
+
+            return lines.join('\n');
+        }
+
+        function updateWhatsappPreview() {
+            const items = getExportProducts();
+            whatsappPreview.value = generateWhatsappText(items);
+        }
+
+        async function copyWhatsappMessage() {
+            const text = whatsappPreview.value.trim();
+
+            if (!text) {
+                showMessage('Aucun texte à copier.', 'error');
+                return;
+            }
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    whatsappPreview.focus();
+                    whatsappPreview.select();
+                    document.execCommand('copy');
+                }
+
+                showMessage('Texte WhatsApp copié.', 'success');
+            } catch (error) {
+                showMessage('Impossible de copier le texte.', 'error');
+            }
+        }
+
+        async function imageUrlToJpegDataUrl(url) {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error('Impossible de lire une image pour l’export.');
+            }
+
+            const blob = await response.blob();
+            const objectUrl = URL.createObjectURL(blob);
+
+            try {
+                const img = await new Promise((resolve, reject) => {
+                    const image = new Image();
+                    image.onload = () => resolve(image);
+                    image.onerror = () => reject(new Error('Impossible de charger une image.'));
+                    image.src = objectUrl;
+                });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || img.width || 1000;
+                canvas.height = img.naturalHeight || img.height || 1000;
+
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+
+                return canvas.toDataURL('image/jpeg', 0.92);
+            } finally {
+                URL.revokeObjectURL(objectUrl);
+            }
+        }
+
+        async function exportHtmlFile() {
+            const exportProducts = getExportProducts();
+
+            if (exportProducts.length === 0) {
+                showMessage('Aucun produit à exporter.', 'error');
+                return;
+            }
+
+            try {
+                exportBtn.disabled = true;
+                exportBtn.textContent = 'Génération...';
+
+                const productsWithEmbeddedImages = await Promise.all(
+                    exportProducts.map(async (product) => {
+                        const embeddedImage = await imageUrlToJpegDataUrl(product.imageUrl);
+                        return {
+                            ...product,
+                            embeddedImage
+                        };
+                    })
+                );
+
+                const productCards = productsWithEmbeddedImages
+                    .map((product) => {
+                        const badges = `
+                    ${product.isNew ? '<span class="badge badge-new">Nouveauté</span>' : ''}
+                    ${product.isPromo ? '<span class="badge badge-promo">Promo</span>' : ''}
+                `;
+
+                        return `
+                    <article class="product-card">
+                        <div class="card-image-box">
+                            <img src="${product.embeddedImage}" alt="${escapeHtml(product.name)}" />
+                        </div>
+
+                        <div class="card-content">
+                            <div class="card-head">
+                                <div class="card-head-left">
+                                    <div class="brand">${escapeHtml(product.brand)}</div>
+                                    <div class="product-name">${escapeHtml(product.name)}</div>
+                                </div>
+                                <div class="price-pill">${formatPrice(product.price)}</div>
+                            </div>
+
+                            <div class="badges">
+                                ${badges || '<span class="badge badge-neutral">Standard</span>'}
+                            </div>
+
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Catégorie</div>
+                                    <div class="info-value">${escapeHtml(product.category || '-')}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Format</div>
+                                    <div class="info-value">${escapeHtml(product.size || '-')}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Stock</div>
+                                    <div class="info-value">${escapeHtml(product.stock || '-')}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Statut</div>
+                                    <div class="info-value">${escapeHtml(buildStatusText(product))}</div>
+                                </div>
+                            </div>
+
+                            ${product.notes
+                                ? `
+                                    <div class="notes-box">
+                                        <span class="notes-label">Note :</span>
+                                        ${escapeHtml(product.notes)}
+                                    </div>
+                                `
+                                : ''
+                            }
+                        </div>
+                    </article>
+                `;
+                    })
+                    .join('');
+
+                const exportContent = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue arrivage cosmetics</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        :root {
+            --bg: #edf1f5;
+            --surface: #ffffff;
+            --surface-soft: #f7f9fc;
+            --border: #dbe3ec;
+            --text: #172033;
+            --muted: #667085;
+            --dark-1: #0f172a;
+            --dark-2: #24324a;
+            --accent: #0f766e;
+            --accent-soft: #ecfdf5;
+            --blue-soft: #e8f0ff;
+            --blue-text: #1d4ed8;
+            --rose-soft: #ffe8ee;
+            --rose-text: #be123c;
+            --neutral-soft: #f3f4f6;
+            --neutral-text: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, #f3f5f8 0%, #e9edf2 100%);
+            min-width: 1180px;
+        }
+
+        .page {
+            width: 1120px;
+            max-width: none;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--dark-1) 0%, var(--dark-2) 100%);
+            color: white;
+            border-radius: 28px;
+            padding: 34px;
+            margin-bottom: 26px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: grid;
+            grid-template-columns: 1.5fr 0.9fr;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .header-kicker {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 44px;
+            line-height: 1.02;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 760px;
+        }
+
+        .summary-panel {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 16px;
+            backdrop-filter: blur(6px);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .summary-box {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .summary-value {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: white;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .card-image-box {
+            min-height: 265px;
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at top, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 45%),
+                linear-gradient(180deg, #fbfcfe 0%, #f3f6fa 100%);
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .card-image-box img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.08));
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .card-head-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 30px;
+            line-height: 1.12;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+
+        .price-pill {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid #b8e3d5;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 22px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+
+        .badges {
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-new {
+            background: var(--blue-soft);
+            color: var(--blue-text);
+        }
+
+        .badge-promo {
+            background: var(--rose-soft);
+            color: var(--rose-text);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-soft);
+            color: var(--neutral-text);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .info-item {
+            background: linear-gradient(180deg, #fcfdff 0%, #f6f8fb 100%);
+            border: 1px solid #e4eaf1;
+            border-radius: 16px;
+            padding: 13px 14px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 18px;
+            color: #101828;
+            font-weight: 700;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        .notes-box {
+            background: linear-gradient(180deg, #fffdf5 0%, #fff8df 100%);
+            border: 1px solid #f1e2a7;
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #5b4b00;
+        }
+
+        .notes-label {
+            font-weight: 700;
+        }
+
+        .footer-note {
+            margin-top: 26px;
+            text-align: center;
+            color: #667085;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                min-width: auto;
+            }
+
+            .page {
+                width: auto;
+                padding: 0;
+            }
+
+            .product-card,
+            .header {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .product-name {
+                font-size: 24px;
+            }
+
+            .price-pill {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="header-kicker">Catalogue professionnel</div>
+                    <h1>Catalogue arrivage cosmetics</h1>
+                    <p>Une sélection soignée de nouveautés et références disponibles, présentée dans un format premium prêt à partager avec vos clients.</p>
+                </div>
+
+                <div class="summary-panel">
+                    <div class="summary-grid">
+                        <div class="summary-box">
+                            <div class="summary-label">Date</div>
+                            <div class="summary-value">${new Date().toLocaleDateString('fr-FR')}</div>
+                        </div>
+                        <div class="summary-box">
+                            <div class="summary-label">Produits</div>
+                            <div class="summary-value">${productsWithEmbeddedImages.length}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="catalog-grid">
+            ${productCards}
+        </div>
+
+        <div class="footer-note">
+            Catalogue généré automatiquement • Présentation commerciale premium
+        </div>
+    </div>
+</body>
+</html>`;
+
+                const blob = new Blob([exportContent], {
+                    type: 'text/html;charset=utf-8'
+                });
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+
+                link.href = url;
+                link.download = `catalogue-arrivage-${formatDateForFile(new Date())}.html`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                URL.revokeObjectURL(url);
+
+                showMessage('Fichier HTML généré avec succès.', 'success');
+            } catch (error) {
+                console.error(error);
+                showMessage(error.message || 'Erreur lors de la génération du fichier.', 'error');
+            } finally {
+                exportBtn.disabled = false;
+                exportBtn.textContent = 'Générer le fichier HTML';
+            }
+        }
+
+        function buildStatusText(product) {
+            const parts = [];
+            if (product.isNew) parts.push('Nouveau');
+            if (product.isPromo) parts.push('Promo');
+            return parts.join(' / ') || '-';
+        }
+
+        function formatPrice(value) {
+            const numericValue = Number(value || 0);
+            if (!numericValue) return '-';
+            return `${numericValue.toFixed(2)} DT`;
+        }
+
+        function formatDateForFile(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function escapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+
+</html>
